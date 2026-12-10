@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-084948-CD12-CaveneyNicolasSondowProperGA1CountingUpper",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an integer $n>1$, let $\\sigma(n)$ be the sum of its positive divisors and put $G(n)=\\sigma(n)/(n\\log\\log n)$. A composite integer $N$ is GA1 if $G(N/p)\\le G(N)$ for every prime divisor $p$ of $N$. It is proper if it has at least three prime factors counted with multiplicity. For real $x$, let $Q_1(x)$ be the number of proper GA1 integers $N\\le x$.\n\nCaveney, Nicolas, and Sondow ask whether their upper bound $Q_1(x)\\le \\exp(c\\log x/\\log\\log x)$ for some $c>0$ and all sufficiently large $x$ can be improved. The target here asks for the following quantitative improvement. Do there exist real numbers $a>0$, $C>0$, and $x_0$ such that for every real $x\\ge x_0$,\n\n$$\n\\log\\bigl(1+Q_1(x)\\bigr)\n\\le C\\,\\frac{\\log x}{\\log\\log x}\\,\n     \\exp\\!\\left(-a(\\log\\log x)^{1/10}\\right)?\n$$",
+          "title": "An improved upper bound for the count of proper GA1 numbers",
+          "value": "The additional factor tends to zero. Thus the logarithm of $1+Q_1(x)$ is smaller in order of growth than $\\log x/\\log\\log x$."
+        },
+        "zh": {
+          "statement": "对整数 $n>1$，令 $\\sigma(n)$ 为其正因数之和，记 $G(n)=\\sigma(n)/(n\\log\\log n)$。若合数 $N$ 对每个素因子 $p$ 都满足 $G(N/p)\\le G(N)$，则称 $N$ 为 GA1 数。若它至少有三个素因子（按重数计），则称它为正规 GA1 数。对实数 $x$，令 $Q_1(x)$ 为满足 $N\\le x$ 的正规 GA1 数 $N$ 的个数。\n\nCaveney、Nicolas 和 Sondow 问能否改进他们的上界 $Q_1(x)\\le \\exp(c\\log x/\\log\\log x)$，其中 $c>0$ 为常数，上界对充分大的 $x$ 成立。本题将改进幅度具体化如下。是否存在实数 $a>0$、$C>0$ 和 $x_0$，使得对每个实数 $x\\ge x_0$ 都有下式？\n\n$$\n\\log\\bigl(1+Q_1(x)\\bigr)\n\\le C\\,\\frac{\\log x}{\\log\\log x}\\,\n     \\exp\\!\\left(-a(\\log\\log x)^{1/10}\\right).\n$$",
+          "title": "正规 GA1 数计数函数的改进上界",
+          "value": "新增的因子趋于零，因此 $1+Q_1(x)$ 的对数比 $\\log x/\\log\\log x$ 低一个渐近量级。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Geoffrey Caveney",
+          "Jean-Louis Nicolas",
+          "Jonathan Sondow"
+        ],
+        "locator": "arXiv:1112.6010v2, §8, pp. 27–28. The request to improve the upper bound is in the last sentence of the first paragraph on p. 28.",
+        "path": "README.md",
+        "prior_credit": "Caveney, Nicolas, and Sondow gave the original estimate and asked for an improvement in §8. The fixed TrureTuring theorem proves the displayed quantitative strengthening for their full counting function.",
+        "revision": "22e4a2f9bc32bc2e191043551ad7a4d426a78f22",
+        "sha256": "2da1e0b81ac831e58c301704f2724649365444541a711c6a0b7e03d4344057a3"
+      },
+      "state": "preparing",
+      "target_digest": "4189fcf6907b33f6b93a8857a8ed083b7960be5a2aa5ffc4e3d52b3d718a84c3"
+    }
+  }
 }
