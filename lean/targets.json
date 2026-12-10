@@ -24,6 +24,30 @@
           "value": "新增的因子趋于零，因此 $1+Q_1(x)$ 的对数比 $\\log x/\\log\\log x$ 低一个渐近量级。"
         }
       },
+      "review": {
+        "boundary_cases": "The GA1 test excludes zero, one and primes. The count includes an integral endpoint, and a negative cutoff contributes no candidates. The threshold can be raised past e.",
+        "correspondence": {
+          "conclusion": "For every real x ≥ x₀, the logarithm of one plus the count is bounded above by the exact product of C, log(x) divided by log(log(x)), and the exponential saving with power 1/10.",
+          "correspondence": "The frozen bilingual formulas match the natural-to-real count coercion, real power, signs, factors, and order in the Lean proposition.",
+          "definitions": "The four Lean definitions preserve the Gronwall quotient, the all-prime-divisor GA1 test, properness with multiplicity, and the inclusive real cutoff count.",
+          "hypotheses": "The bound uses positive real witnesses a and C and a real threshold x₀. It is unconditional, and one may increase the threshold to obtain a positive iterated logarithm.",
+          "reviewer": "site-review-S0VJBD1sUc6EKSSdX3jcStM7omEdrjxoc_1ffxsozCM",
+          "scope": "The original paper poses the improvement question for the full proper GA1 count. The frozen target registers the quantitative answer credited to TrureTuring. The lower-bound question is a separate open question in the paper.",
+          "source_statement": "The frozen manuscript states one precise quantitative answer to the request for an improved upper bound in arXiv:1112.6010v2, §8, pp. 27–28."
+        },
+        "dependencies": "Target.lean imports Mathlib for arithmetic functions, prime factors, finite sets, floor, logarithms, exponential and real powers. The solution uses the pinned TrureTuring theorem.",
+        "domains": "Number-theoretic arguments are natural numbers above one or their exact prime quotients. The cutoff, threshold, positive witnesses and logarithmic expressions are real.",
+        "evidence": {
+          "audit_sha256": "0529e6d939b29a5bd1e3e9f5edcfbfcb401d9fe9891549057d2c8e6f00dc1030",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6fd245488d4f4999c908b0c93f04be49d919f64e227203faa3ccd799263ae603"
+        },
+        "nonvacuity": "The tail following any real threshold is unbounded. The paper identifies 183783600 as a proper GA1 number, so the counting function can be positive.",
+        "preparer": "site-publication-22e4a2f9bc32bc2e191043551ad7a4d426a78f22",
+        "reviewer": "site-review-S0VJBD1sUc6EKSSdX3jcStM7omEdrjxoc_1ffxsozCM",
+        "source_sha256": "2da1e0b81ac831e58c301704f2724649365444541a711c6a0b7e03d4344057a3",
+        "target_digest": "4189fcf6907b33f6b93a8857a8ed083b7960be5a2aa5ffc4e3d52b3d718a84c3"
+      },
       "source": {
         "authors": [
           "Geoffrey Caveney",
@@ -36,7 +60,7 @@
         "revision": "22e4a2f9bc32bc2e191043551ad7a4d426a78f22",
         "sha256": "2da1e0b81ac831e58c301704f2724649365444541a711c6a0b7e03d4344057a3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4189fcf6907b33f6b93a8857a8ed083b7960be5a2aa5ffc4e3d52b3d718a84c3"
     }
   }
