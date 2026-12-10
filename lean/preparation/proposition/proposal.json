@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an integer $n>1$, let $\\sigma(n)$ be the sum of its positive divisors and put $G(n)=\\sigma(n)/(n\\log\\log n)$.",
+      "id": "gronwall",
+      "lean_fragment": "def cnsGa1Gronwall (n : ℕ) : ℝ :=\n  (ArithmeticFunction.sigma 1 n : ℝ) / (n * Real.log (Real.log n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A composite integer $N$ is GA1 if $G(N/p)\\le G(N)$ for every prime divisor $p$ of $N$.",
+      "id": "ga1",
+      "lean_fragment": "def cnsIsGa1 (N : ℕ) : Prop :=\n  ¬ N.Prime ∧ 1 < N ∧\n    ∀ p ∈ N.primeFactors, cnsGa1Gronwall (N / p) ≤ cnsGa1Gronwall N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is proper if it has at least three prime factors counted with multiplicity.",
+      "id": "properness",
+      "lean_fragment": "def cnsIsProperGa1 (N : ℕ) : Prop :=\n  cnsIsGa1 N ∧ 3 ≤ N.primeFactorsList.length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For real $x$, let $Q_1(x)$ be the number of proper GA1 integers $N\\le x$.",
+      "id": "counting-cutoff",
+      "lean_fragment": "def cnsProperGa1Count (x : ℝ) : ℕ := by\n  classical\n  exact ((Finset.range (⌊x⌋₊ + 1)).filter cnsIsProperGa1).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All logarithms are natural. The threshold $x_0$ may be increased so that $\\log\\log x>0$ throughout the range of the bound. The estimate is unconditional.",
+      "id": "eventual-domain",
+      "lean_fragment": "∃ a > 0, ∃ C > 0, ∃ x₀ : ℝ, ∀ x ≥ x₀,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist real numbers $a>0$, $C>0$, and $x_0$ such that for every real $x\\ge x_0$,\n\n$$\n\\log\\bigl(1+Q_1(x)\\bigr)\n\\le C\\,\\frac{\\log x}{\\log\\log x}\\,\n     \\exp\\!\\left(-a(\\log\\log x)^{1/10}\\right)?\n$$",
+      "id": "quantitative-upper-bound",
+      "lean_fragment": "  ∃ a > 0, ∃ C > 0, ∃ x₀ : ℝ, ∀ x ≥ x₀,\n    Real.log (1 + (cnsProperGa1Count x : ℝ)) ≤\n      C * (Real.log x / Real.log (Real.log x)) *\n        Real.exp (-a * (Real.log (Real.log x)) ^ ((1 : ℝ) / 10))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-22e4a2f9bc32bc2e191043551ad7a4d426a78f22",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states a concrete uniform upper bound for the logarithm of one plus the full proper GA1 count. Its extra exponential factor tends to zero and provides the improvement sought in Section 8.",
+      "credit": "Geoffrey Caveney, Jean-Louis Nicolas, and Jonathan Sondow define the counting problem and pose the upper-bound question in arXiv:1112.6010v2, §8, pp. 27–28. The explicit strengthened bound and its formal proof are credited to TrureTuring.",
+      "motivation": "Section 8 obtains an upper bound for the number of proper GA1 integers by counting divisors of an auxiliary integer. The authors ask whether that upper bound can be improved.",
+      "statement": "For an integer $n>1$, let $\\sigma(n)$ be the sum of its positive divisors and put $G(n)=\\sigma(n)/(n\\log\\log n)$. A composite integer $N$ is GA1 if $G(N/p)\\le G(N)$ for every prime divisor $p$ of $N$. It is proper if it has at least three prime factors counted with multiplicity. For real $x$, let $Q_1(x)$ be the number of proper GA1 integers $N\\le x$.\n\nCaveney, Nicolas, and Sondow ask whether their upper bound $Q_1(x)\\le \\exp(c\\log x/\\log\\log x)$ for some $c>0$ and all sufficiently large $x$ can be improved. The target here asks for the following quantitative improvement. Do there exist real numbers $a>0$, $C>0$, and $x_0$ such that for every real $x\\ge x_0$,\n\n$$\n\\log\\bigl(1+Q_1(x)\\bigr)\n\\le C\\,\\frac{\\log x}{\\log\\log x}\\,\n     \\exp\\!\\left(-a(\\log\\log x)^{1/10}\\right)?\n$$",
+      "title": "An improved upper bound for the count of proper GA1 numbers"
+    },
+    "zh": {
+      "contribution": "冻结命题给出完整正规 GA1 计数函数加一后的对数在实数尾区间上的一致上界。额外的指数因子趋于零，给出第 8 节所问的改进。",
+      "credit": "Geoffrey Caveney、Jean-Louis Nicolas 和 Jonathan Sondow 在 arXiv:1112.6010v2 第 8 节第 27–28 页定义计数函数并提出改进上界的问题。明确的改进幅度及形式化证明归于 TrureTuring。",
+      "motivation": "论文第 8 节以辅助整数的因数个数估计正规 GA1 数的计数函数，并询问能否进一步改进该上界。",
+      "statement": "对整数 $n>1$，令 $\\sigma(n)$ 为其正因数之和，记 $G(n)=\\sigma(n)/(n\\log\\log n)$。若合数 $N$ 对每个素因子 $p$ 都满足 $G(N/p)\\le G(N)$，则称 $N$ 为 GA1 数。若它至少有三个素因子（按重数计），则称它为正规 GA1 数。对实数 $x$，令 $Q_1(x)$ 为满足 $N\\le x$ 的正规 GA1 数 $N$ 的个数。\n\nCaveney、Nicolas 和 Sondow 问能否改进他们的上界 $Q_1(x)\\le \\exp(c\\log x/\\log\\log x)$，其中 $c>0$ 为常数，上界对充分大的 $x$ 成立。本题将改进幅度具体化如下。是否存在实数 $a>0$、$C>0$ 和 $x_0$，使得对每个实数 $x\\ge x_0$ 都有下式？\n\n$$\n\\log\\bigl(1+Q_1(x)\\bigr)\n\\le C\\,\\frac{\\log x}{\\log\\log x}\\,\n     \\exp\\!\\left(-a(\\log\\log x)^{1/10}\\right).\n$$",
+      "title": "正规 GA1 数计数函数的改进上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-084948-CD12-CaveneyNicolasSondowProperGA1CountingUpper",
+  "review_scope": {
+    "boundary_cases": "The GA1 test excludes zero, one and primes. The count includes an integral endpoint, and a negative cutoff contributes no candidates. The threshold can be raised past e.",
+    "correspondence": {
+      "conclusion": "For every real x ≥ x₀, the logarithm of one plus the count is bounded above by the exact product of C, log(x) divided by log(log(x)), and the exponential saving with power 1/10.",
+      "correspondence": "The frozen bilingual formulas match the natural-to-real count coercion, real power, signs, factors, and order in the Lean proposition.",
+      "definitions": "The four Lean definitions preserve the Gronwall quotient, the all-prime-divisor GA1 test, properness with multiplicity, and the inclusive real cutoff count.",
+      "hypotheses": "The bound uses positive real witnesses a and C and a real threshold x₀. It is unconditional, and one may increase the threshold to obtain a positive iterated logarithm.",
+      "reviewer": "site-review-S0VJBD1sUc6EKSSdX3jcStM7omEdrjxoc_1ffxsozCM",
+      "scope": "The original paper poses the improvement question for the full proper GA1 count. The frozen target registers the quantitative answer credited to TrureTuring. The lower-bound question is a separate open question in the paper.",
+      "source_statement": "The frozen manuscript states one precise quantitative answer to the request for an improved upper bound in arXiv:1112.6010v2, §8, pp. 27–28."
+    },
+    "dependencies": "Target.lean imports Mathlib for arithmetic functions, prime factors, finite sets, floor, logarithms, exponential and real powers. The solution uses the pinned TrureTuring theorem.",
+    "domains": "Number-theoretic arguments are natural numbers above one or their exact prime quotients. The cutoff, threshold, positive witnesses and logarithmic expressions are real.",
+    "nonvacuity": "The tail following any real threshold is unbounded. The paper identifies 183783600 as a proper GA1 number, so the counting function can be positive.",
+    "preparer": "site-publication-22e4a2f9bc32bc2e191043551ad7a4d426a78f22",
+    "reviewer": "site-review-S0VJBD1sUc6EKSSdX3jcStM7omEdrjxoc_1ffxsozCM",
+    "source_sha256": "2da1e0b81ac831e58c301704f2724649365444541a711c6a0b7e03d4344057a3",
+    "target_digest": "4189fcf6907b33f6b93a8857a8ed083b7960be5a2aa5ffc4e3d52b3d718a84c3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Geoffrey Caveney",
+      "Jean-Louis Nicolas",
+      "Jonathan Sondow"
+    ],
+    "locator": "arXiv:1112.6010v2, §8, pp. 27–28. The request to improve the upper bound is in the last sentence of the first paragraph on p. 28.",
+    "path": "README.md",
+    "prior_credit": "Caveney, Nicolas, and Sondow gave the original estimate and asked for an improvement in §8. The fixed TrureTuring theorem proves the displayed quantitative strengthening for their full counting function.",
+    "revision": "22e4a2f9bc32bc2e191043551ad7a4d426a78f22",
+    "sha256": "2da1e0b81ac831e58c301704f2724649365444541a711c6a0b7e03d4344057a3"
+  },
+  "source_digest": "2da1e0b81ac831e58c301704f2724649365444541a711c6a0b7e03d4344057a3",
+  "sources": {
+    "README.md": {
+      "sha256": "2da1e0b81ac831e58c301704f2724649365444541a711c6a0b7e03d4344057a3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Gronwall's function on the natural numbers used in the GA1 test. -/\nnoncomputable def cnsGa1Gronwall (n : ℕ) : ℝ :=\n  (ArithmeticFunction.sigma 1 n : ℝ) / (n * Real.log (Real.log n))\n\n/-- Removing any prime divisor does not increase Gronwall's function. -/\ndef cnsIsGa1 (N : ℕ) : Prop :=\n  ¬ N.Prime ∧ 1 < N ∧\n    ∀ p ∈ N.primeFactors, cnsGa1Gronwall (N / p) ≤ cnsGa1Gronwall N\n\n/-- Proper GA1 numbers have at least three prime factors with multiplicity. -/\ndef cnsIsProperGa1 (N : ℕ) : Prop :=\n  cnsIsGa1 N ∧ 3 ≤ N.primeFactorsList.length\n\n/-- The count of proper GA1 numbers at most the real cutoff. -/\nnoncomputable def cnsProperGa1Count (x : ℝ) : ℕ := by\n  classical\n  exact ((Finset.range (⌊x⌋₊ + 1)).filter cnsIsProperGa1).card\n\ndef wishpool_target_prop : Prop :=\n  ∃ a > 0, ∃ C > 0, ∃ x₀ : ℝ, ∀ x ≥ x₀,\n    Real.log (1 + (cnsProperGa1Count x : ℝ)) ≤\n      C * (Real.log x / Real.log (Real.log x)) *\n        Real.exp (-a * (Real.log (Real.log x)) ^ ((1 : ℝ) / 10))\n",
+    "state": "preparing",
+    "target_digest": "4189fcf6907b33f6b93a8857a8ed083b7960be5a2aa5ffc4e3d52b3d718a84c3"
+  },
+  "target_id": "proposition"
+}
