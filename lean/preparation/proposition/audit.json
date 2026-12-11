@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 2 the iterated logarithm is negative and still defined. The source uses this sign in the discussion of N = 4.",
+      "clause": "gronwall",
+      "conclusion": "The real quotient divides the divisor sum by n times the iterated natural logarithm, with the same parentheses as in Theorem 1.",
+      "definitions": "ArithmeticFunction.sigma 1 sums the first powers of the positive divisors, and Real.log supplies both natural logarithms.",
+      "dependencies": "The definition uses Mathlib divisor sums, natural-to-real coercion, and the real natural logarithm.",
+      "hypotheses": "The source calls G only at integers greater than one. A composite N and its quotient by a prime divisor both satisfy this domain.",
+      "nonvacuity": "The paper evaluates the quotient at 2 and 4, which are in the stated domain and occur in its GA1 example.",
+      "quantifiers": "The source defines G for each integer greater than one, and Lean takes the natural input needed on that domain.",
+      "scope_and_credit": "The quotient is Gronwall’s function as recalled by Caveney, Nicolas, and Sondow in §1, Theorem 1, p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain excludes 0, 1, and primes. A repeated prime contributes one test for its quotient.",
+      "clause": "ga1",
+      "conclusion": "The left side is G after removing one copy of p and the right side is G at N. Equality is allowed.",
+      "definitions": "Lean encodes a composite natural number by the conjunction of being greater than one and failing primality.",
+      "dependencies": "The factor set comes from Mathlib and the ratio test uses the previously defined cnsGa1Gronwall.",
+      "hypotheses": "Composite N ensures a positive prime divisor and an exact natural quotient N / p greater than one.",
+      "nonvacuity": "Every composite has a prime divisor. The original paper gives 4 as an example satisfying the test.",
+      "quantifiers": "The test applies to every prime divisor p of a given N, with the set primeFactors enumerating precisely those primes.",
+      "scope_and_credit": "This is the GA1 definition in §1, p. 4, with the paper’s greater-than-or-equal relation written in reversed operand order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exactly three factors meet the threshold, including repetitions. GA1 integers with exactly two factors are excluded.",
+      "clause": "properness",
+      "conclusion": "The predicate selects exactly those GA1 integers having at least three prime factors counted with multiplicity.",
+      "definitions": "Nat.primeFactorsList lists the prime factors with repetitions, so its length is Ω(N), the sum of prime valuations.",
+      "dependencies": "The definition uses cnsIsGa1 and Mathlib’s primeFactorsList length, which counts occurrences.",
+      "hypotheses": "The comparison with three is conjoined with cnsIsGa1, retaining compositeness and every prime-divisor test.",
+      "nonvacuity": "Page 27 supplies the proper GA1 number 183783600, giving a source witness to the class being counted.",
+      "quantifiers": "For each natural N, properness combines its GA1 status with a lower bound of three on its prime-factor count.",
+      "scope_and_credit": "The convention is the paragraph after Fact 1 on p. 5 and the definition of Ω in §1.1 on p. 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An integral endpoint is included. For x < 0, the truncated floor is zero and the candidate 0 fails compositeness.",
+      "clause": "counting-cutoff",
+      "conclusion": "For all x ≥ 0, membership in the filtered range means proper GA1 and N ≤ x. Each admissible N contributes once.",
+      "definitions": "The range with length ⌊x⌋₊ + 1 enumerates candidates through the natural floor, and card counts those satisfying the predicate.",
+      "dependencies": "This count uses Mathlib’s natural floor, Finset.range, filtering and cardinality, with cnsIsProperGa1 as the filter.",
+      "hypotheses": "The count uses the real cutoff x and the full proper GA1 predicate. The Lean definition is total for all real x.",
+      "nonvacuity": "At cutoffs at least 183783600, the source example contributes to the cardinality. Smaller cutoffs can yield zero.",
+      "quantifiers": "For each real cutoff x, the finset ranges over natural candidates and the filter retains every proper GA1 candidate.",
+      "scope_and_credit": "The authors define Q₁(x) using every proper GA1 integer at most x in the first sentence of §8, p. 27.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x = x₀ the non-strict cutoff applies. On the raised tail the iterated logarithm is positive.",
+      "clause": "eventual-domain",
+      "conclusion": "The target requires a single uniform estimate on the chosen tail, and moving its threshold upward preserves that obligation.",
+      "definitions": "Both logarithms are Real.log. The starting point of the tail may be replaced by max(x₀, exp(2)).",
+      "dependencies": "Real.log, Real.exp and the order on the reals suffice to express the tail and its positive logarithm domain.",
+      "hypotheses": "The bound is unconditional and each imposed positivity comparison concerns a witness or its tail domain.",
+      "nonvacuity": "The reals at or above any real threshold are unbounded and include the threshold itself.",
+      "quantifiers": "There exist positive real a and C and a real x₀, and the bound then holds for each real x at or above x₀.",
+      "scope_and_credit": "The eventual range corresponds to the large-x context of §8. The explicit witnesses come from the quantitative target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The term 1 + Q₁(x) keeps the logarithm defined at zero count. The far tail gives a positive base for the real power.",
+      "clause": "quantitative-upper-bound",
+      "conclusion": "The inequality bounds log(1 + Q₁(x)) above by C times log(x) over log(log(x)) times the stated exponential saving.",
+      "definitions": "Lean casts the natural count to the reals inside Real.log (1 + count) and uses the real power with exponent 1 / 10.",
+      "dependencies": "The target uses the frozen count and Mathlib’s real logarithm, exponential and real power. The fixed solution cites the upstream result.",
+      "hypotheses": "The only conditions are positivity of the two witness constants and the cutoff on x. The estimate is unconditional.",
+      "nonvacuity": "The underlying count can be positive, and a positive a makes the extra factor tend to zero as x tends to infinity.",
+      "quantifiers": "The same positive real a and C and real threshold x₀ serve for all real cutoffs x with x ≥ x₀.",
+      "scope_and_credit": "Caveney, Nicolas, and Sondow request an improved upper bound in §8, p. 28. TrureTuring supplies this explicit rate and its proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6fd245488d4f4999c908b0c93f04be49d919f64e227203faa3ccd799263ae603",
+  "repository": "lean4human/L4H-20261210-084948-CD12-CaveneyNicolasSondowProperGA1CountingUpper",
+  "reviewer_operation": "site-review-S0VJBD1sUc6EKSSdX3jcStM7omEdrjxoc_1ffxsozCM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete frozen statement and assumptions against the frozen Lean text and arXiv:1112.6010v2. The six clauses cover the ratio, GA1 test, properness, inclusive count, eventual domain and exact upper inequality. The paper’s upper-bound question supplies the motivation and full counting function. The explicit quantitative saving is the TrureTuring strengthening identified by the manuscript. The lower-bound question concerns a separate direction.",
+  "source_digest": "2da1e0b81ac831e58c301704f2724649365444541a711c6a0b7e03d4344057a3",
+  "target_id": "proposition"
+}
